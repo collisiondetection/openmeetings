@@ -27,9 +27,9 @@
 #   SKIP_FORK_TESTS  EMERGENCY OFF-SWITCH for the build's test gate. By default
 #                    the Dockerfile's builder stage runs the fork's own tests
 #                    (mvn -pl openmeetings-service test: TestSingleStreamConversion-
-#                    Submitter, TestWbRecordingManager) and a red test FAILS the
+#                    Submitter, TestWbRecordingManager, TestCameraDefaultResolution) and a red test FAILS the
 #                    image build, so nothing is built or pushed. The gate also
-#                    FAILS the build if either of those two classes did not run,
+#                    FAILS the build if any of those three classes did not run,
 #                    executed zero tests, or had ANY test skipped (a class- or
 #                    method-level @Disabled, a failed assumption): a skipped
 #                    regression test protects nothing. Set to exactly 1

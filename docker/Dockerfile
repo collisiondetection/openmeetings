@@ -78,7 +78,8 @@ RUN --mount=type=cache,target=/root/.m2 mvn -B clean install -PallModules -Dskip
 # Before this step existed the image build ran with -DskipTests only, so the
 # fork's regression tests (TestSingleStreamConversionSubmitter pins CONV-1,
 # the mkdirs() check-then-act race; TestWbRecordingManager pins the whiteboard
-# asset export) protected nothing unless someone happened to run Maven by hand.
+# asset export; TestCameraDefaultResolution pins the 240x180 default camera size in the
+# room page template) protected nothing unless someone happened to run Maven by hand.
 #
 # What it runs: the plain `test` phase of openmeetings-service -- no -Dtest
 # name list on purpose. The root pom's surefire config runs exactly the
@@ -154,7 +155,7 @@ RUN --mount=type=cache,target=/root/.m2 \
         echo "WARNING: SKIP_FORK_TESTS=1 -- the fork's own tests were NOT run for this image"; \
     else \
         mvn -B -pl openmeetings-service test -DfailIfNoTests=true \
-        && for t in TestSingleStreamConversionSubmitter TestWbRecordingManager; do \
+        && for t in TestSingleStreamConversionSubmitter TestWbRecordingManager TestCameraDefaultResolution; do \
             rep=$(ls openmeetings-service/target/surefire-reports/TEST-*."${t}".xml 2>/dev/null | head -n 1); \
             [ -n "${rep}" ] \
             || { echo "ERROR: test gate: ${t} did not run (class renamed away from Test*, or moved out of openmeetings-service?)"; exit 1; }; \
