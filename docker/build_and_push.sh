@@ -147,6 +147,16 @@ if [[ "$SIZE_MB" -lt 500 ]]; then
   exit 1
 fi
 
+# 4d: the Tutorship stylesheet is in the image and is exactly the repo's copy
+# (a missing or stale file would silently bring back the stock OpenMeetings look).
+WANT_CSS="$(sha256sum docker/branding/custom.css | cut -d' ' -f1)"
+GOT_CSS="$(docker run --rm --entrypoint /bin/sh "$IMAGE" -c 'sha256sum /opt/openmeetings/webapps/openmeetings/css/custom.css' | cut -d' ' -f1)"
+echo "custom.css in image: ${GOT_CSS}"
+if [[ "$GOT_CSS" != "$WANT_CSS" ]]; then
+  echo "REFUSED: css/custom.css in the image does not match docker/branding/custom.css (want $WANT_CSS)" >&2
+  exit 1
+fi
+
 echo "=== Verification passed: $IMAGE ==="
 
 # --- 5: push (only if asked) --------------------------------------------------

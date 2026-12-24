@@ -1,0 +1,33 @@
+/* Tutorship brand sample: navy #1e3a5f, gold #c9a227, ivory #f7f5ef (same palette as the Moodle site). */
+:root { --tut-navy: #1e3a5f; --tut-gold: #c9a227; --tut-ivory: #f7f5ef; }
+/* Top bar of the room and of the dashboard */
+html body #menu .navbar, html body .room-block .menu .navbar.bg-body, html body .navbar.bg-body:not(.chat-toolbar), html body .navbar:not(.chat-toolbar) {
+  background-color: var(--tut-navy) !important; background-image: none !important; border-bottom: 3px solid var(--tut-gold); }
+.navbar:not(.chat-toolbar) .nav-link, .navbar:not(.chat-toolbar) .navbar-text,
+.navbar:not(.chat-toolbar) .dropdown-toggle, .navbar:not(.chat-toolbar) .room-name,
+.navbar:not(.chat-toolbar) span, .navbar:not(.chat-toolbar) i { color: var(--tut-ivory) !important; }
+.navbar:not(.chat-toolbar) .nav-link:hover, .navbar:not(.chat-toolbar) .nav-link:focus { color: var(--tut-gold) !important; }
+/* Tabs: users/files sidebar and whiteboard tabs */
+.nav-tabs .nav-link.active { border-top: 3px solid var(--tut-gold) !important; color: var(--tut-navy) !important; font-weight: 600; }
+.nav-tabs .nav-link { color: var(--tut-navy); }
+/* Sidebar and whiteboard surround */
+.sidebar, .user-list { background: var(--tut-ivory) !important; }
+.wb-tab .tools { background: var(--tut-ivory); border-left: 3px solid var(--tut-gold); }
+.room-block, .wb-area { background: var(--tut-ivory); }
+/* Activities bar (orange by default) */
+#activities .control.block { background: var(--tut-navy) !important; color: var(--tut-ivory) !important; }
+/* Buttons and badges */
+.btn-outline-secondary, .btn-outline-primary { border-color: var(--tut-navy) !important; color: var(--tut-navy) !important; }
+.btn-outline-secondary:hover, .btn-outline-primary:hover { background: var(--tut-navy) !important; color: var(--tut-ivory) !important; }
+.btn-primary { background: var(--tut-gold) !important; border-color: var(--tut-gold) !important; color: var(--tut-navy) !important; }
+.badge, .bg-info { background: var(--tut-gold) !important; color: var(--tut-navy) !important; }
+/* Dashboard boxes and dialogs */
+.dragbox-header, .modal-header { background: var(--tut-navy) !important; color: var(--tut-ivory) !important; }
+.dragbox-header *, .modal-header * { color: var(--tut-ivory) !important; }
+h1, h2, h3, .modal-title { font-family: Georgia, 'Times New Roman', serif; }
+/* Room name and other text in the top bars stay light; drop-down menus keep dark text on their white panel */
+html body #menu .details, html body #menu .details *, html body .room-block .menu .details, html body .room-block .menu .details * { color: var(--tut-ivory) !important; }
+html body .navbar .dropdown-menu .dropdown-item, html body .navbar .dropdown-menu .dropdown-item * { color: var(--tut-navy) !important; }
+/* Header logo: the Tutorship mark (landing/assets/tutorship-mark.svg) instead of the OpenMeetings logo, light and dark mode */
+html body #header .logo { content: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUdXRvcnNoaXAiPgogIDxnIGZpbGw9IiNjOWEyMjciPgogICAgPHBhdGggZD0iTTIwIDM2SDMwLjVWNjJMMjUuMjUgNTZMMjAgNjJaIi8+CiAgICA8cGF0aCBkPSJNMzMuNSAzNkg0NFY2MkwzOC43NSA1NkwzMy41IDYyWiIvPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyNyIgcj0iMjQiLz4KICA8L2c+CiAgPGNpcmNsZSBmaWxsPSIjMWUzYTVmIiBjeD0iMzIiIGN5PSIyNyIgcj0iMjEiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNiwxNCkgc2NhbGUoMC41KSI+CiAgICA8cGF0aCBmaWxsPSIjZmZmZGY5IiBkPSJNOCA4SDU2VjE3SDM3VjM4SDI3VjE3SDE1VjI1SDhaIi8+CiAgPC9nPgo8L3N2Zz4K) !important; width: 48px !important; height: 48px; margin: 4px 0 0 16px; }
+/* tutorship-mark */

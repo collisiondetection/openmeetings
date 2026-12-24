@@ -234,6 +234,15 @@ RUN tar -xzf ${work}/om.tar.gz --strip-components=1 -C ${OM_HOME}/ \
   && wget https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/${MYSQL_J_VER}/mysql-connector-j-${MYSQL_J_VER}.jar -P ${OM_HOME}/webapps/openmeetings/WEB-INF/lib \
   && wget https://repo1.maven.org/maven2/com/ibm/db2/jcc/${DB2_J_VER}/jcc-${DB2_J_VER}.jar -P ${OM_HOME}/webapps/openmeetings/WEB-INF/lib
 
+# Tutorship's navy and gold look (colours plus the logo, embedded as a data URI).
+# OpenMeetings' room pages load css/custom.css after the theme, so this file is
+# the whole branding. Baked in here so it survives every container recreate;
+# before this it was copied into the running container by hand and vanished on
+# each new image. Source of truth: branding/openmeetings/custom.css in the infra
+# repo (tutorship-infra) -- keep the two identical. It lives under docker/, which
+# the builder stage deletes, so Apache RAT never scans it.
+COPY docker/branding/custom.css ${OM_HOME}/webapps/openmeetings/css/custom.css
+
 WORKDIR ${work}
 COPY docker/scripts/*.sh ./
 
